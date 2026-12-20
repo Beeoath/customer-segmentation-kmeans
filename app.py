@@ -14,19 +14,22 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# Konstanta desain: tema gelap terminal dengan satu aksen hijau neon
-BG_COLOR = "#0A0E0C"
-SURFACE_COLOR = "#111714"
-BORDER_COLOR = "#1F2A23"
-GRID_COLOR = "#1A231E"
-ACCENT = "#2CFF72"
-LIGHT = "#CFD8D3"
-MUTED = "#6E7E75"
-TEXT_DIM = "#8A9890"
-FONT_MONO = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+# Konstanta desain: tema krem editorial dengan aksen tunggal terracotta
+BG_COLOR = "#faf6ef"
+SIDEBAR_BG = "#f1e9dc"
+SURFACE_COLOR = "#ffffff"
+BORDER_COLOR = "#eadfce"
+GRID_COLOR = "#f1e9dc"
+TEXT_PRIMARY = "#2b2118"
+TEXT_SECONDARY = "#7a6a5a"
+ACCENT = "#c2542d"
+BROWN = "#5a4636"
+WARM_SAND = "#b8a48d"
+FONT_SERIF = "'Lora', Georgia, 'Times New Roman', serif"
+FONT_SANS = "system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
 
 # Maksimal 3 warna untuk seluruh grafik Plotly
-PALETTE_3 = [ACCENT, LIGHT, MUTED]
+PALETTE_3 = [ACCENT, BROWN, WARM_SAND]
 MARKER_SYMBOLS = [
     "circle",
     "square",
@@ -64,75 +67,77 @@ def inject_styles() -> None:
     st.markdown(
         f"""
         <style>
+            @import url('https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&display=swap');
+
             .stApp {{
                 background-color: {BG_COLOR};
-                color: #E4ECE7;
+                color: {TEXT_PRIMARY};
+                font-family: {FONT_SANS};
             }}
             header[data-testid="stHeader"] {{
                 background-color: {BG_COLOR};
                 border-bottom: 1px solid {BORDER_COLOR};
             }}
             section[data-testid="stSidebar"] {{
-                background-color: {SURFACE_COLOR};
+                background-color: {SIDEBAR_BG};
                 border-right: 1px solid {BORDER_COLOR};
             }}
             .block-container {{
-                padding-top: 2rem;
-                padding-bottom: 2.5rem;
-                max-width: 1200px;
+                padding-top: 2.25rem;
+                padding-bottom: 3rem;
+                max-width: 1180px;
             }}
             .app-header {{
-                padding-bottom: 1.25rem;
-                margin-bottom: 1.5rem;
+                padding-bottom: 1.5rem;
+                margin-bottom: 1.75rem;
                 border-bottom: 1px solid {BORDER_COLOR};
             }}
             .app-title {{
-                font-family: {FONT_MONO};
-                font-size: clamp(1.5rem, 2.8vw, 2.05rem);
-                font-weight: 700;
-                letter-spacing: -0.02em;
-                color: #E4ECE7;
-                margin: 0 0 0.45rem 0;
-                line-height: 1.2;
-            }}
-            .app-title span.accent {{
-                color: {ACCENT};
+                font-family: {FONT_SERIF};
+                font-size: clamp(1.65rem, 3vw, 2.25rem);
+                font-weight: 600;
+                letter-spacing: -0.015em;
+                color: {TEXT_PRIMARY};
+                margin: 0 0 0.55rem 0;
+                line-height: 1.22;
             }}
             .app-subtitle {{
-                font-size: 0.95rem;
-                color: {TEXT_DIM};
+                font-family: {FONT_SANS};
+                font-size: 0.96rem;
+                color: {TEXT_SECONDARY};
                 margin: 0;
-                line-height: 1.5;
+                line-height: 1.6;
+                max-width: 72ch;
             }}
             .kpi-grid {{
                 display: grid;
                 grid-template-columns: repeat(4, minmax(0, 1fr));
-                gap: 0.85rem;
-                margin-bottom: 1.5rem;
+                gap: 1rem;
+                margin-bottom: 1.75rem;
             }}
             .kpi-card {{
                 background-color: {SURFACE_COLOR};
                 border: 1px solid {BORDER_COLOR};
-                border-radius: 4px;
-                padding: 1rem 1.1rem;
+                border-radius: 8px;
+                padding: 1.15rem 1.25rem;
                 display: flex;
                 flex-direction: column;
                 justify-content: space-between;
-                min-height: 92px;
+                min-height: 108px;
             }}
             .kpi-label {{
-                font-family: {FONT_MONO};
-                font-size: 0.72rem;
-                text-transform: uppercase;
-                letter-spacing: 0.06em;
-                color: {TEXT_DIM};
-                margin-bottom: 0.45rem;
+                font-family: {FONT_SANS};
+                font-size: 0.78rem;
+                font-weight: 500;
+                letter-spacing: 0.02em;
+                color: {TEXT_SECONDARY};
+                margin-bottom: 0.55rem;
             }}
             .kpi-value {{
-                font-family: {FONT_MONO};
-                font-size: 1.55rem;
-                font-weight: 700;
-                color: #E4ECE7;
+                font-family: {FONT_SERIF};
+                font-size: 1.75rem;
+                font-weight: 600;
+                color: {TEXT_PRIMARY};
                 font-variant-numeric: tabular-nums;
                 line-height: 1.15;
             }}
@@ -140,101 +145,126 @@ def inject_styles() -> None:
                 color: {ACCENT};
             }}
             .kpi-note {{
+                font-family: {FONT_SANS};
                 font-size: 0.76rem;
-                color: {MUTED};
-                margin-top: 0.35rem;
+                color: {TEXT_SECONDARY};
+                margin-top: 0.45rem;
                 overflow-wrap: anywhere;
             }}
             .section-label {{
-                font-family: {FONT_MONO};
-                font-size: 0.78rem;
-                text-transform: uppercase;
-                letter-spacing: 0.07em;
-                color: {ACCENT};
-                margin: 0.75rem 0 0.35rem 0;
+                font-family: {FONT_SANS};
+                font-size: 0.85rem;
+                font-weight: 600;
+                letter-spacing: 0.02em;
+                color: {TEXT_PRIMARY};
+                margin: 1rem 0 0.35rem 0;
             }}
             .section-desc {{
-                font-size: 0.86rem;
-                color: {TEXT_DIM};
-                margin: 0 0 0.75rem 0;
+                font-family: {FONT_SANS};
+                font-size: 0.88rem;
+                color: {TEXT_SECONDARY};
+                margin: 0 0 1rem 0;
+                line-height: 1.55;
             }}
             .about-grid {{
                 display: grid;
                 grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 0.9rem;
-                margin-top: 0.5rem;
+                gap: 1rem;
+                margin-top: 0.75rem;
             }}
             .about-card {{
                 background-color: {SURFACE_COLOR};
                 border: 1px solid {BORDER_COLOR};
-                border-radius: 4px;
-                padding: 1rem 1.15rem;
+                border-radius: 8px;
+                padding: 1.25rem 1.35rem;
             }}
             .about-card h4 {{
-                font-family: {FONT_MONO};
-                font-size: 0.82rem;
-                text-transform: uppercase;
-                letter-spacing: 0.06em;
-                color: {ACCENT};
-                margin: 0 0 0.5rem 0;
+                font-family: {FONT_SERIF};
+                font-size: 1rem;
+                font-weight: 600;
+                color: {TEXT_PRIMARY};
+                margin: 0 0 0.6rem 0;
             }}
             .about-card p, .about-card li {{
-                font-size: 0.88rem;
-                color: #CFD8D3;
-                line-height: 1.55;
-                margin: 0 0 0.35rem 0;
+                font-family: {FONT_SANS};
+                font-size: 0.89rem;
+                color: {TEXT_PRIMARY};
+                line-height: 1.65;
+                margin: 0 0 0.4rem 0;
             }}
             .about-card ul {{
                 margin: 0;
-                padding-left: 1.15rem;
+                padding-left: 1.2rem;
+            }}
+            .about-card code {{
+                background-color: {SIDEBAR_BG};
+                color: {TEXT_PRIMARY};
+                padding: 0.1rem 0.35rem;
+                border-radius: 4px;
+                font-size: 0.82rem;
             }}
             .stTabs [data-baseweb="tab-list"] {{
-                gap: 0.25rem;
+                gap: 0.5rem;
                 border-bottom: 1px solid {BORDER_COLOR};
+                background-color: transparent;
             }}
             .stTabs [data-baseweb="tab"] {{
-                font-family: {FONT_MONO};
-                font-size: 0.84rem;
-                color: {TEXT_DIM};
-                padding: 0.6rem 0.95rem;
-                border-radius: 4px 4px 0 0;
+                font-family: {FONT_SANS};
+                font-size: 0.88rem;
+                font-weight: 500;
+                color: {TEXT_SECONDARY};
+                padding: 0.65rem 0.9rem;
+                background-color: transparent !important;
+                border-bottom: 2px solid transparent;
+                border-radius: 0;
+            }}
+            .stTabs [data-baseweb="tab"]:hover {{
+                color: {TEXT_PRIMARY};
             }}
             .stTabs [aria-selected="true"] {{
                 color: {ACCENT} !important;
                 border-bottom: 2px solid {ACCENT} !important;
-                background-color: {SURFACE_COLOR};
+                background-color: transparent !important;
+            }}
+            .stTabs [data-baseweb="tab-highlight"] {{
+                background-color: transparent !important;
+            }}
+            .stTabs [data-baseweb="tab-border"] {{
+                background-color: transparent !important;
             }}
             .stDownloadButton button, .stButton button {{
-                font-family: {FONT_MONO};
-                font-size: 0.82rem;
+                font-family: {FONT_SANS};
+                font-size: 0.84rem;
+                font-weight: 500;
                 border: 1px solid {BORDER_COLOR};
                 background-color: {SURFACE_COLOR};
-                color: #E4ECE7;
-                border-radius: 4px;
-                padding: 0.45rem 0.95rem;
+                color: {TEXT_PRIMARY};
+                border-radius: 6px;
+                padding: 0.5rem 1rem;
             }}
             .stDownloadButton button:hover, .stButton button:hover {{
                 border-color: {ACCENT};
                 color: {ACCENT};
+                background-color: {SURFACE_COLOR};
             }}
             .app-footer {{
-                margin-top: 2.5rem;
-                padding-top: 1rem;
+                margin-top: 2.75rem;
+                padding-top: 1.25rem;
                 border-top: 1px solid {BORDER_COLOR};
                 display: flex;
                 flex-wrap: wrap;
                 justify-content: space-between;
                 align-items: center;
                 gap: 0.75rem;
-                font-family: {FONT_MONO};
-                font-size: 0.78rem;
-                color: {TEXT_DIM};
+                font-family: {FONT_SANS};
+                font-size: 0.8rem;
+                color: {TEXT_SECONDARY};
             }}
             .app-footer a {{
-                color: {LIGHT};
+                color: {TEXT_PRIMARY};
                 text-decoration: none;
                 border-bottom: 1px solid {BORDER_COLOR};
-                margin-left: 1rem;
+                margin-left: 1.15rem;
             }}
             .app-footer a:hover {{
                 color: {ACCENT};
@@ -253,13 +283,16 @@ def inject_styles() -> None:
                     grid-template-columns: 1fr;
                 }}
                 .block-container {{
-                    padding-top: 1.25rem;
-                    padding-left: 0.9rem;
-                    padding-right: 0.9rem;
+                    padding-top: 1.35rem;
+                    padding-left: 0.95rem;
+                    padding-right: 0.95rem;
+                }}
+                .kpi-value {{
+                    font-size: 1.55rem;
                 }}
                 .app-footer a {{
                     margin-left: 0;
-                    margin-right: 1rem;
+                    margin-right: 1.15rem;
                 }}
             }}
         </style>
@@ -272,41 +305,41 @@ def apply_chart_theme(fig: go.Figure, title: str, x_title: str, y_title: str, he
     fig.update_layout(
         title=dict(
             text=title,
-            font=dict(family=FONT_MONO, size=14, color="#E4ECE7"),
+            font=dict(family=FONT_SANS, size=14, color=TEXT_PRIMARY),
             x=0,
             xanchor="left",
         ),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(family=FONT_MONO, size=11, color=LIGHT),
+        font=dict(family=FONT_SANS, size=11, color=TEXT_PRIMARY),
         height=height,
-        margin=dict(l=48, r=20, t=48, b=52),
+        margin=dict(l=48, r=20, t=50, b=54),
         xaxis=dict(
-            title=dict(text=x_title, font=dict(size=11, color=TEXT_DIM)),
+            title=dict(text=x_title, font=dict(family=FONT_SANS, size=11, color=TEXT_SECONDARY)),
             gridcolor=GRID_COLOR,
             gridwidth=1,
             linecolor=BORDER_COLOR,
             zeroline=False,
-            tickfont=dict(color=TEXT_DIM, size=10),
+            tickfont=dict(family=FONT_SANS, color=TEXT_SECONDARY, size=10),
         ),
         yaxis=dict(
-            title=dict(text=y_title, font=dict(size=11, color=TEXT_DIM)),
+            title=dict(text=y_title, font=dict(family=FONT_SANS, size=11, color=TEXT_SECONDARY)),
             gridcolor=GRID_COLOR,
             gridwidth=1,
             linecolor=BORDER_COLOR,
             zeroline=False,
-            tickfont=dict(color=TEXT_DIM, size=10),
+            tickfont=dict(family=FONT_SANS, color=TEXT_SECONDARY, size=10),
         ),
         legend=dict(
-            bgcolor="rgba(17,23,20,0.85)",
+            bgcolor="rgba(255,255,255,0.88)",
             bordercolor=BORDER_COLOR,
             borderwidth=1,
-            font=dict(family=FONT_MONO, size=10, color=LIGHT),
+            font=dict(family=FONT_SANS, size=10, color=TEXT_PRIMARY),
         ),
         hoverlabel=dict(
             bgcolor=SURFACE_COLOR,
-            bordercolor=ACCENT,
-            font=dict(family=FONT_MONO, size=11, color="#E4ECE7"),
+            bordercolor=BORDER_COLOR,
+            font=dict(family=FONT_SANS, size=11, color=TEXT_PRIMARY),
         ),
     )
     return fig
@@ -446,7 +479,7 @@ def main() -> None:
     st.markdown(
         """
         <div class="app-header">
-            <h1 class="app-title"><span class="accent">&gt;_</span> Segmentasi Pelanggan Mall (KMeans)</h1>
+            <h1 class="app-title">Segmentasi Pelanggan Mall (KMeans)</h1>
             <p class="app-subtitle">Pengelompokan pelanggan berdasarkan pendapatan tahunan dan skor belanja menggunakan algoritma KMeans dan metode Elbow.</p>
         </div>
         """,
@@ -621,7 +654,7 @@ def main() -> None:
                         color=color,
                         symbol=symbol,
                         opacity=0.88,
-                        line=dict(color=BG_COLOR, width=0.8),
+                        line=dict(color=SURFACE_COLOR, width=0.8),
                     ),
                     customdata=custom_data,
                     hovertemplate=(
@@ -642,9 +675,9 @@ def main() -> None:
                 name="Centroids",
                 marker=dict(
                     size=15,
-                    color=BG_COLOR,
+                    color=SURFACE_COLOR,
                     symbol="star",
-                    line=dict(color=ACCENT, width=1.8),
+                    line=dict(color=ACCENT, width=1.9),
                 ),
                 hovertemplate=(
                     "<b>Centroid</b><br>"
@@ -693,7 +726,7 @@ def main() -> None:
 
         with col_inc:
             max_income = summary_df["Rata-rata Income (k$)"].max()
-            bar_colors_inc = [ACCENT if v == max_income else MUTED for v in summary_df["Rata-rata Income (k$)"]]
+            bar_colors_inc = [ACCENT if v == max_income else BROWN for v in summary_df["Rata-rata Income (k$)"]]
             inc_fig = go.Figure(
                 data=[
                     go.Bar(
@@ -702,7 +735,7 @@ def main() -> None:
                         marker=dict(color=bar_colors_inc, line=dict(color=BG_COLOR, width=0.6)),
                         text=summary_df["Rata-rata Income (k$)"].map(lambda v: f"{v:.1f}"),
                         textposition="outside",
-                        textfont=dict(family=FONT_MONO, size=10, color=LIGHT),
+                        textfont=dict(family=FONT_SANS, size=10, color=TEXT_PRIMARY),
                         hovertemplate="Segmen: %{x}<br>Rata-rata Income: %{y:.2f} k$<extra></extra>",
                     )
                 ]
@@ -719,7 +752,7 @@ def main() -> None:
 
         with col_spd:
             max_spending = summary_df["Rata-rata Spending Score"].max()
-            bar_colors_spd = [ACCENT if v == max_spending else MUTED for v in summary_df["Rata-rata Spending Score"]]
+            bar_colors_spd = [ACCENT if v == max_spending else BROWN for v in summary_df["Rata-rata Spending Score"]]
             spd_fig = go.Figure(
                 data=[
                     go.Bar(
@@ -728,7 +761,7 @@ def main() -> None:
                         marker=dict(color=bar_colors_spd, line=dict(color=BG_COLOR, width=0.6)),
                         text=summary_df["Rata-rata Spending Score"].map(lambda v: f"{v:.1f}"),
                         textposition="outside",
-                        textfont=dict(family=FONT_MONO, size=10, color=LIGHT),
+                        textfont=dict(family=FONT_SANS, size=10, color=TEXT_PRIMARY),
                         hovertemplate="Segmen: %{x}<br>Rata-rata Spending Score: %{y:.2f}<extra></extra>",
                     )
                 ]
@@ -768,7 +801,7 @@ def main() -> None:
     with tab_eval:
         st.markdown('<div class="section-label">Metode Elbow (WCSS)</div>', unsafe_allow_html=True)
         st.markdown(
-            '<p class="section-desc">Evaluasi nilai WCSS (inertia) untuk menentukan jumlah cluster optimal. Titik k yang aktif ditandai warna hijau neon.</p>',
+            '<p class="section-desc">Evaluasi nilai WCSS (inertia) untuk menentukan jumlah cluster optimal. Titik k yang aktif ditandai warna terracotta.</p>',
             unsafe_allow_html=True,
         )
 
@@ -780,8 +813,8 @@ def main() -> None:
                 y=elbow_df["WCSS"],
                 mode="lines+markers",
                 name="WCSS",
-                line=dict(color=LIGHT, width=1.6, dash="dash"),
-                marker=dict(size=7, color=LIGHT, line=dict(color=BG_COLOR, width=0.8)),
+                line=dict(color=BROWN, width=1.8, dash="dash"),
+                marker=dict(size=7, color=BROWN, line=dict(color=SURFACE_COLOR, width=0.8)),
                 hovertemplate="k = %{x}<br>WCSS: %{y:,.2f}<extra></extra>",
             )
         )
@@ -792,7 +825,7 @@ def main() -> None:
                     y=selected_row["WCSS"],
                     mode="markers",
                     name=f"k dipilih ({effective_k})",
-                    marker=dict(size=12, color=ACCENT, line=dict(color=BG_COLOR, width=1.2)),
+                    marker=dict(size=12, color=ACCENT, line=dict(color=SURFACE_COLOR, width=1.4)),
                     hovertemplate="k dipilih = %{x}<br>WCSS: %{y:,.2f}<extra></extra>",
                 )
             )
@@ -830,7 +863,7 @@ def main() -> None:
 
         with dist_col1:
             gender_counts = clustered_df["Gender"].value_counts()
-            gender_colors = [ACCENT if idx == 0 else MUTED for idx in range(len(gender_counts))]
+            gender_colors = [ACCENT if idx == 0 else BROWN for idx in range(len(gender_counts))]
             gender_fig = go.Figure(
                 data=[
                     go.Bar(
@@ -839,7 +872,7 @@ def main() -> None:
                         marker=dict(color=gender_colors, line=dict(color=BG_COLOR, width=0.6)),
                         text=gender_counts.values,
                         textposition="outside",
-                        textfont=dict(family=FONT_MONO, size=10, color=LIGHT),
+                        textfont=dict(family=FONT_SANS, size=10, color=TEXT_PRIMARY),
                         hovertemplate="Gender: %{x}<br>Jumlah: %{y}<extra></extra>",
                     )
                 ]
@@ -860,7 +893,7 @@ def main() -> None:
                 bins=hist_bins,
                 title="Age Distribution",
                 x_title="Age",
-                bar_color=ACCENT,
+                bar_color=BROWN,
             )
             st.plotly_chart(age_fig, use_container_width=True)
 
@@ -870,7 +903,7 @@ def main() -> None:
                 bins=hist_bins,
                 title="Annual Income Distribution",
                 x_title=FEATURE_INCOME,
-                bar_color=LIGHT,
+                bar_color=WARM_SAND,
             )
             st.plotly_chart(income_hist_fig, use_container_width=True)
 
